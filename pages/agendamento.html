@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OFICINA X - Agendamento</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/agendamento.css">
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#ffc107,#ff9800);color:#333;text-align:center;padding:8px;font-weight:bold;font-size:13px;position:sticky;top:0;z-index:9999;">Versao Demonstracao - Dados salvos localmente no navegador</div>
+  <script src="../api.js"></script>
+  <script src="../demo-data.js"></script>
+  <div class="container">
+    <header>
+      <h1>OFICINA X</h1>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="veiculos.html">Veiculos</a>
+        <a href="pecas.html">Pecas</a>
+        <a href="os.html">Ordens de Servico</a>
+        <a href="agendamento.html">Agendamento</a>
+        <a href="financeiro.html">Financeiro</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <div class="calendario-header">
+        <div class="calendario-nav">
+          <button class="btn btn-primary" id="btnAnterior">&lt; Anterior</button>
+          <h2 id="tituloMes">Julho 2026</h2>
+          <button class="btn btn-primary" id="btnProximo">Proximo &gt;</button>
+        </div>
+        <div class="calendario-acoes">
+          <button class="btn btn-success" id="btnNovoAgendamento">+ Novo Agendamento</button>
+          <button class="btn btn-secondary" id="btnHoje">Hoje</button>
+        </div>
+      </div>
+
+      <div class="calendario-grid" id="diasCalendario">
+      </div>
+
+      <div class="calendario-legenda">
+        <span class="legenda-item"><span class="legenda-cor agendado"></span> Agendado</span>
+        <span class="legenda-item"><span class="legenda-cor concluido"></span> Concluido</span>
+        <span class="legenda-item"><span class="legenda-cor cancelado"></span> Cancelado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Novo/Editar Agendamento -->
+  <div id="modalAgendamento" class="modal" style="display:none;">
+    <div class="modal-content" style="max-width: 550px;">
+      <span class="close" id="fecharModalAg">&times;</span>
+      <h2 id="tituloModalAg">Novo Agendamento</h2>
+      <input type="hidden" id="agendamentoId">
+      <div class="form-grid" style="margin-top: 20px;">
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" id="agData" required>
+        </div>
+        <div class="form-group">
+          <label>Hora *</label>
+          <input type="time" id="agHora" required>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Cliente</label>
+          <input type="text" id="agBuscaCliente" placeholder="Buscar cliente por nome, CPF, telefone..." autocomplete="off">
+          <input type="hidden" id="agClienteId">
+          <div id="agResultadoCliente" class="autocomplete-results"></div>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Veiculo</label>
+          <input type="text" id="agBuscaVeiculo" placeholder="Selecione um cliente primeiro..." autocomplete="off" disabled>
+          <input type="hidden" id="agVeiculoId">
+          <div id="agResultadoVeiculo" class="autocomplete-results"></div>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Descricao do Servico *</label>
+          <input type="text" id="agDescricao" placeholder="Ex: Troca de oleo, revisao geral...">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Observacoes</label>
+          <textarea id="agObservacoes" rows="3" placeholder="Observacoes adicionais..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top: 20px;">
+        <button class="btn btn-success" id="btnSalvarAgendamento">Salvar</button>
+        <button class="btn btn-danger" id="btnCancelarModal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes do Dia -->
+  <div id="modalDia" class="modal" style="display:none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <span class="close" id="fecharModalDia">&times;</span>
+      <h2 id="tituloDia">Agendamentos</h2>
+      <div id="listaAgendamentosDia"></div>
+    </div>
+  </div>
+
+  <script src="../renderer/utils.js"></script>
+  <script src="../renderer/agendamento.js"></script>
+</body>
+</html>

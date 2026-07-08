@@ -1,0 +1,232 @@
+@media print {
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 10mm;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #000;
+  }
+
+  header, nav, .btn, button, .search-section, .filtros-os, .modal, 
+  .action-buttons, .action-btn, .form-actions, footer {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .content {
+    padding: 0 !important;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  table th, table td {
+    border: 1px solid #333;
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  table th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .card {
+    background: white !important;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    page-break-inside: avoid;
+  }
+
+  .dashboard-grid {
+    display: block !important;
+  }
+
+  h1, h2, h3 {
+    color: #000 !important;
+    page-break-after: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+}
+
+.print-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #333;
+}
+
+.print-header h1 {
+  margin: 0 0 5px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.print-header p {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.print-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 5px;
+}
+
+.print-info-item {
+  text-align: center;
+}
+
+.print-info-label {
+  font-size: 10px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.print-info-value {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.print-section {
+  margin-bottom: 20px;
+}
+
+.print-section h3 {
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.print-table th,
+.print-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+  font-size: 11px;
+}
+
+.print-table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.print-table .text-right {
+  text-align: right;
+}
+
+.print-totals {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 5px;
+}
+
+.print-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.print-totals-row:last-child {
+  border-bottom: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding-top: 10px;
+  margin-top: 5px;
+  border-top: 2px solid #333;
+}
+
+.print-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+}
+
+.print-signature {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.print-signature-line {
+  width: 200px;
+  text-align: center;
+}
+
+.print-signature-line hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin-bottom: 5px;
+}
+
+.print-signature-line span {
+  font-size: 10px;
+  color: #666;
+}
+
+.os-print-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.os-print-container .cliente-info,
+.os-print-container .veiculo-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.os-print-container .info-item {
+  padding: 5px;
+}
+
+.os-print-container .info-label {
+  font-size: 10px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.os-print-container .info-value {
+  font-size: 12px;
+  font-weight: 500;
+}

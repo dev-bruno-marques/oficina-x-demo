@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque de Peças</title>
+    <link rel="stylesheet" href="../styles/global.css" />
+  </head>
+  <body>
+    <div style="background:linear-gradient(90deg,#ffc107,#ff9800);color:#333;text-align:center;padding:8px;font-weight:bold;font-size:13px;position:sticky;top:0;z-index:9999;">Versao Demonstracao - Dados salvos localmente no navegador</div>
+    <script src="../api.js"></script>
+    <script src="../demo-data.js"></script>
+    <div class="container">
+      <header>
+        <h1>Estoque de Peças</h1>
+        <nav>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="clientes.html">Clientes</a>
+          <a href="veiculos.html">Veículos</a>
+          <a href="pecas.html">Peças</a>
+          <a href="os.html">Ordens de Serviço</a>
+          <a href="agendamento.html">Agendamento</a>
+          <a href="financeiro.html">Financeiro</a>
+        </nav>
+      </header>
+
+      <div class="content">
+        <div class="search-section">
+          <input
+            type="text"
+            id="buscaPeca"
+            placeholder="Buscar por descrição ou aplicação (ex: pastilha gol)"
+          />
+          <button type="button" id="btnBuscarPeca">Buscar</button>
+          <button type="button" id="btnLimparBusca" class="btn-secondary">
+            Limpar
+          </button>
+        </div>
+
+        <div class="form-section">
+          <h2>Cadastrar Peça</h2>
+          <form id="formPeca">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Descrição *</label>
+                <input type="text" id="descricao" required />
+              </div>
+              <div class="form-group">
+                <label>Aplicação</label>
+                <input
+                  type="text"
+                  id="aplicacao"
+                  placeholder="Ex: Gol, Palio, etc"
+                />
+              </div>
+              <div class="form-group">
+                <label>Marca</label>
+                <input type="text" id="marca" />
+              </div>
+              <div class="form-group">
+                <label>Fornecedor</label>
+                <input type="text" id="fornecedor" />
+              </div>
+              <div class="form-group">
+                <label>Prateleira</label>
+                <input type="text" id="prateleira" />
+              </div>
+              <div class="form-group">
+                <label>Código da Marca</label>
+                <input type="text" id="codigoMarca" />
+              </div>
+              <div class="form-group">
+                <label>Quantidade Inicial</label>
+                <input type="number" id="quantidade" value="0" />
+              </div>
+              <div class="form-group">
+                <label>Estoque Mínimo</label>
+                <input type="number" id="estoqueMinimo" value="5" placeholder="Alerta quando menor que" />
+              </div>
+              <div class="form-group">
+                <label>Valor de Custo (R$)</label>
+                <input type="number" id="valorCusto" step="0.01" value="0" />
+              </div>
+              <div class="form-group">
+                <label>Valor de Venda (R$)</label>
+                <input type="number" id="valorVenda" step="0.01" value="0" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Salvar Peça</button>
+              <button
+                type="button"
+                id="btnCancelar"
+                class="btn btn-secondary"
+                style="display: none"
+              >
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <h2>Peças Cadastradas</h2>
+        <table id="tabelaPecas">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th>Aplicação</th>
+              <th>Marca</th>
+              <th>Prateleira</th>
+              <th>Quantidade</th>
+              <th>Valor Venda</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaPecas">
+            <tr>
+              <td colspan="8" style="text-align: center">Carregando...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="modalMovimentacao" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="close">&times;</span>
+          <h2 id="modalTitle">Movimentação de Estoque</h2>
+        </div>
+        <form id="formMovimentacao">
+          <div class="form-group">
+            <label>Peça:</label>
+            <input
+              type="text"
+              id="modalPecaNome"
+              readonly
+              style="background: #f8f9fa"
+            />
+          </div>
+          <div class="form-group">
+            <label>Quantidade *</label>
+            <input type="number" id="modalQuantidade" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Motivo</label>
+            <input
+              type="text"
+              id="modalMotivo"
+              placeholder="Motivo da movimentação"
+            />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Confirmar</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="fecharModal()"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../renderer/utils.js"></script>
+    <script src="../renderer/pecas.js"></script>
+  </body>
+</html>

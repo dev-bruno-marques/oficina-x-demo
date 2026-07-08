@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Clientes</title>
+  <link rel="stylesheet" href="../styles/global.css">
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#ffc107,#ff9800);color:#333;text-align:center;padding:8px;font-weight:bold;font-size:13px;position:sticky;top:0;z-index:9999;">Versao Demonstracao - Dados salvos localmente no navegador</div>
+  <script src="../api.js"></script>
+  <script src="../demo-data.js"></script>
+  <div class="container">
+    <header>
+      <h1>Cadastro de Clientes</h1>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="veiculos.html">Veículos</a>
+        <a href="pecas.html">Peças</a>
+        <a href="os.html">Ordens de Serviço</a>
+        <a href="agendamento.html">Agendamento</a>
+        <a href="financeiro.html">Financeiro</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <div class="search-section">
+        <input
+          type="text"
+          id="buscaCliente"
+          placeholder="Buscar por nome, CPF ou telefone"
+        />
+        <button type="button" id="btnBuscarCliente">Buscar</button>
+        <button type="button" id="btnLimparBusca" class="btn-secondary">Limpar</button>
+      </div>
+
+      <div class="form-section">
+        <h2>Cadastrar Cliente</h2>
+        <form id="formCliente">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nome Completo *</label>
+              <input type="text" id="nome" required>
+            </div>
+            <div class="form-group">
+              <label>CPF / CNPJ</label>
+              <input type="text" id="documento" placeholder="000.000.000-00">
+            </div>
+            <div class="form-group">
+              <label>Telefone</label>
+              <input type="text" id="telefone" placeholder="(00) 00000-0000">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="exemplo@email.com">
+            </div>
+            <div class="form-group">
+              <label>Endereço</label>
+              <input type="text" id="endereco" placeholder="Rua, Número, Bairro">
+            </div>
+            <div class="form-group">
+              <label>Observações</label>
+              <textarea id="observacoes" placeholder="Observações adicionais"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+            <button type="button" id="btnCancelar" class="btn btn-secondary" style="display:none;">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <h2>Clientes Cadastrados</h2>
+      <table id="tabelaClientes">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Documento</th>
+            <th>Telefone</th>
+            <th>Email</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listaClientes">
+          <tr><td colspan="5" style="text-align:center;">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../renderer/utils.js"></script>
+  <script src="../renderer/clientes.js"></script>
+</body>
+</html>

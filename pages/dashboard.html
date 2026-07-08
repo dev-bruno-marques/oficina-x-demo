@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OFICINA X - Dashboard</title>
+  <link rel="stylesheet" href="../styles/global.css">
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#ffc107,#ff9800);color:#333;text-align:center;padding:8px;font-weight:bold;font-size:13px;position:sticky;top:0;z-index:9999;">Versao Demonstracao - Dados salvos localmente no navegador</div>
+  <script src="../api.js"></script>
+  <script src="../demo-data.js"></script>
+  <div class="container">
+    <header>
+      <h1>OFICINA X</h1>
+      <p>Sistema de Gestão de Oficina Mecânica</p>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="veiculos.html">Veículos</a>
+        <a href="pecas.html">Peças</a>
+        <a href="os.html">Ordens de Serviço</a>
+        <a href="agendamento.html">Agendamento</a>
+        <a href="financeiro.html">Financeiro</a>
+      </nav>
+    </header>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h2><span class="icon">👥</span> Clientes</h2>
+        <div class="card-number" id="totalClientes">0</div>
+        <div class="card-label">clientes cadastrados</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🚗</span> Veículos</h2>
+        <div class="card-number" id="totalVeiculos">0</div>
+        <div class="card-label">veículos cadastrados</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔧</span> Peças</h2>
+        <div class="card-number" id="totalPecas">0</div>
+        <div class="card-label">peças em estoque</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📦</span> Estoque Total</h2>
+        <div class="card-number" id="quantidadeTotal">0</div>
+        <div class="card-label">unidades no estoque</div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card" style="background: #ffc107; color: white;">
+        <h2 style="color: white;"><span class="icon">📋</span> OS Pendentes</h2>
+        <div class="card-number" style="color: white;" id="totalOSPendentes">0</div>
+        <div class="card-label" style="color: rgba(255,255,255,0.9);">ordens em aberto</div>
+      </div>
+
+      <div class="card" style="background: #28a745; color: white;">
+        <h2 style="color: white;"><span class="icon">✅</span> OS Fechadas (Mês)</h2>
+        <div class="card-number" style="color: white;" id="totalOSFechadas">0</div>
+        <div class="card-label" style="color: rgba(255,255,255,0.9);">ordens finalizadas</div>
+      </div>
+
+      <div class="card" style="background: #2196F3; color: white;">
+        <h2 style="color: white;"><span class="icon">📅</span> Agendamentos Hoje</h2>
+        <div class="card-number" style="color: white;" id="totalAgendamentosHoje">0</div>
+        <div class="card-label" style="color: rgba(255,255,255,0.9);"><a href="agendamento.html" style="color:white;text-decoration:underline;">Ver agenda</a></div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <h2>⚠️ Peças com Estoque Baixo</h2>
+      <div id="estoqueBaixo">
+        <div class="empty-state">Carregando...</div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <h2>📋 Últimas Movimentações de Estoque</h2>
+      <ul class="recent-list" id="ultimasMovimentacoes">
+        <li class="empty-state">Carregando...</li>
+      </ul>
+    </div>
+    <div style="text-align:center;margin-top:30px;"><button onclick="if(confirm('Resetar todos os dados de demonstracao?')){localStorage.clear();location.reload()}" class="btn btn-danger">Resetar Dados Demo</button></div>
+  </div>
+
+  <script src="../renderer/dashboard.js"></script>
+</body>
+</html>

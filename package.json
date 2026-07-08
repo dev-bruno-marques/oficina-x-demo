@@ -1,0 +1,9 @@
+{
+  "name": "oficina-x-demo",
+  "version": "1.0.0",
+  "description": "OFICINA X - Sistema de Gestao de Oficina Mecanica (Versao Demo Web)",
+  "private": false,
+  "license": "MIT",
+  "author": "Bruno",
+  "keywords": ["oficina", "mecanica", "gestao", "os", "ordem-servico"]
+}
