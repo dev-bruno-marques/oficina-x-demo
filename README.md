@@ -1,19 +1,19 @@
 # OFICINA X - Sistema de Gestao de Oficina
 
-Sistema completo para gestao de oficinas mecanicas. Esta e a versao de demonstracao web.
+Sistema completo para gestao de oficinas mecanicas. Esta e a versao de demonstração web.
 
 ## Funcionalidades
 
 - Cadastro de Clientes e Veiculos
-- Estoque de Pecas com movimentacao
+- Estoque de Pecas com movimentação
 - Ordens de Servico completas
 - Agendamento com calendario visual
-- Relatorios financeiros
-- Impressao de OS e relatorios
+- Relatórios financeiros
+- Impressao de OS e relatórios
 
 ## Demo Online
 
-Acesse a versao demo: [Link do Vercel]
+Acesse a versao demo: oficina-x-demo.vercel.app
 
 Os dados sao salvos localmente no seu navegador (localStorage). Nenhuma informacao e enviada para servidores.
 
@@ -24,11 +24,6 @@ Os dados sao salvos localmente no seu navegador (localStorage). Nenhuma informac
 3. Explore todas as funcionalidades livremente
 4. Use o botao "Resetar Dados Demo" no Dashboard para reiniciar
 
-## Deploy no Vercel
-
-1. Faca fork deste repositorio
-2. Conecte ao Vercel
-3. Deploy automatico (sem build necessario)
 
 ## Versao Desktop
 
